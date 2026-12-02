@@ -1,3 +1,6 @@
+// Horoscope entry 2 — on-call week forecast (122 chars, gate 1-159).
+// Writes the single horoscope line to $MAKEFUN_OUTPUT_DIR/entry.txt.
+// Deterministic: same line, same bytes on every run.
 // Funniest One-Line Programmer Horoscope — entry 2.
 // Writes one horoscope line to $MAKEFUN_OUTPUT_DIR/entry.txt.
 
