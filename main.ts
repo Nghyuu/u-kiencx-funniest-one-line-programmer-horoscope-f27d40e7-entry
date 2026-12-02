@@ -1,17 +1,11 @@
-// Funniest One-Line Programmer Horoscope — entry program.
-// Writes exactly one line of UTF-8 text to $MAKEFUN_OUTPUT_DIR/entry.txt.
-// Node stdlib only. Resolves nothing from process.cwd().
+// Funniest One-Line Programmer Horoscope — entry 2.
+// Writes one horoscope line to $MAKEFUN_OUTPUT_DIR/entry.txt.
 
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "The stars say your pull request will finally be approved this week \u2014 by the teammate who quietly left the company last month.";
-
-// Gate: 1-159 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 159 || LINE.trim().length === 0) {
-  throw new Error(`entry line length ${LINE.length} is outside 1-159 chars`);
-}
+const HOROSCOPE =
+  "The stars say your on-call week will be blissfully quiet — the pager has simply stopped believing you will ever answer it.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
@@ -19,13 +13,10 @@ if (!outDir) {
 }
 
 mkdirSync(outDir, { recursive: true });
-
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, LINE, "utf8");
-
-// Only the output file is chmodded, never the output dir itself.
+const target = join(outDir, "entry.txt");
+writeFileSync(target, HOROSCOPE, "utf8");
 try {
-  chmodSync(outFile, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // Non-fatal: the file is already written.
+  // Permissions are best-effort; the write above already succeeded.
 }
